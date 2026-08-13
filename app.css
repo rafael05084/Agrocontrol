@@ -1,0 +1,127 @@
+/* ============================================================
+   AGROCONTROL — estilo do painel interno (app)
+   ============================================================ */
+
+.app-layout { display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+
+/* -------------------- Menu lateral -------------------- */
+.menu-lateral {
+    background: var(--verde-escuro); color: var(--areia-clara);
+    padding: 24px 16px; display: flex; flex-direction: column;
+    position: sticky; top: 0; height: 100vh;
+}
+.menu-lateral .marca { color: var(--areia-clara); margin-bottom: 34px; padding: 0 8px; }
+.menu-nav { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.menu-link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 12px; border-radius: 8px; font-size: 14px; font-weight: 500;
+    color: #C7D0C1; transition: background .15s ease, color .15s ease;
+}
+.menu-link .ic { width: 18px; text-align: center; }
+.menu-link:hover { background: rgba(255,255,255,.06); color: var(--areia-clara); }
+.menu-link.ativo { background: var(--grao); color: var(--verde-escuro); font-weight: 700; }
+.menu-secao-label { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: #7C8B78; margin: 18px 8px 6px; }
+.menu-rodape { border-top: 1px solid rgba(255,255,255,.12); padding-top: 16px; margin-top: 16px; }
+.menu-usuario { display: flex; align-items: center; gap: 10px; padding: 0 8px 12px; }
+.menu-usuario .avatar {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--grao);
+    display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--verde-escuro); font-family: var(--fonte-display);
+}
+.menu-usuario .nome { font-size: 13.5px; font-weight: 600; color: var(--areia-clara); }
+.menu-usuario .cargo { font-size: 11.5px; color: #9AA895; }
+.menu-sair { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px; color: #E3B39F; font-size: 13.5px; font-weight: 600; }
+.menu-sair:hover { background: rgba(181,72,47,.18); }
+
+/* -------------------- Conteúdo -------------------- */
+.conteudo { padding: 30px 36px; background: var(--areia-clara); }
+.conteudo-topo { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 26px; flex-wrap: wrap; gap: 14px; }
+.conteudo-topo h1 { font-size: 24px; margin-bottom: 4px; }
+.conteudo-topo .sub { color: var(--texto-suave); font-size: 14px; }
+
+/* cartões de indicadores */
+.grade-indicadores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-bottom: 28px; }
+.indicador {
+    background: var(--branco); border: 1px solid var(--borda); border-radius: 14px; padding: 20px;
+}
+.indicador .rotulo { font-size: 12.5px; color: var(--texto-suave); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+.indicador .valor { font-family: var(--fonte-display); font-size: 28px; color: var(--verde-escuro); }
+.indicador .rodape { font-size: 12px; margin-top: 8px; color: var(--texto-suave); }
+.indicador.alerta .valor { color: var(--terracota); }
+.badge-ic { width: 30px; height: 30px; border-radius: 8px; background: var(--areia); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--verde-escuro); }
+.indicador.alerta .badge-ic { background: #F4D9CF; color: var(--terracota); }
+
+/* silo mini (barra de nível de estoque, usado no dashboard) */
+.silo-mini { display: flex; align-items: center; gap: 8px; }
+.silo-mini-barra { flex: 1; height: 8px; border-radius: 6px; background: var(--areia); overflow: hidden; }
+.silo-mini-fill { height: 100%; background: linear-gradient(90deg, var(--grao), var(--grao-claro)); }
+.silo-mini-fill.baixo { background: linear-gradient(90deg, var(--terracota), #D97757); }
+
+/* painéis / blocos */
+.grade-painel { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; margin-bottom: 24px; }
+.painel { background: var(--branco); border: 1px solid var(--borda); border-radius: 14px; padding: 22px; }
+.painel h3 { font-size: 16px; margin-bottom: 16px; }
+.painel-lista-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--areia); font-size: 13.5px; }
+.painel-lista-item:last-child { border-bottom: none; }
+
+/* tabelas */
+.caixa { background: var(--branco); border: 1px solid var(--borda); border-radius: 14px; overflow: hidden; }
+.caixa-topo { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--borda); flex-wrap: wrap; gap: 12px; }
+.caixa-topo h3 { font-size: 16px; }
+.busca-inline { display: flex; gap: 10px; }
+.busca-inline input, .busca-inline select { padding: 9px 12px; border: 1.5px solid var(--borda); border-radius: 8px; font-size: 13.5px; font-family: var(--fonte-texto); }
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+    text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--texto-suave); background: var(--areia); padding: 12px 20px; font-weight: 700;
+}
+tbody td { padding: 13px 20px; font-size: 13.5px; border-bottom: 1px solid var(--areia); color: var(--texto); }
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #FBF8F1; }
+
+.tag { display: inline-flex; padding: 3px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; }
+.tag-ok { background: #DCEBD9; color: var(--verde-escuro); }
+.tag-baixo { background: #F4D9CF; color: var(--terracota); }
+.tag-zero { background: #F0D0C8; color: #8A2F1C; }
+.tag-neutro { background: var(--areia); color: var(--texto-suave); }
+
+.acoes-tabela { display: flex; gap: 8px; }
+.btn-icone { width: 30px; height: 30px; border-radius: 7px; border: 1px solid var(--borda); background: var(--branco); display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--texto-suave); cursor: pointer; }
+.btn-icone:hover { background: var(--areia); color: var(--verde-escuro); }
+.btn-icone.excluir:hover { background: #F4D9CF; color: var(--terracota); border-color: #E3B39F; }
+
+.paginacao { display: flex; justify-content: flex-end; gap: 6px; padding: 16px 22px; }
+.paginacao a { padding: 7px 12px; border-radius: 7px; border: 1px solid var(--borda); font-size: 13px; color: var(--texto-suave); }
+.paginacao a.ativo { background: var(--verde-escuro); color: var(--areia-clara); border-color: var(--verde-escuro); }
+
+/* formulários internos */
+.form-caixa { background: var(--branco); border: 1px solid var(--borda); border-radius: 14px; padding: 26px; max-width: 780px; }
+.form-grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grade-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.form-acoes { display: flex; gap: 10px; margin-top: 10px; }
+
+/* PDV / vendas */
+.pdv-layout { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; align-items: start; }
+.pdv-produtos { max-height: 74vh; overflow-y: auto; }
+.pdv-produto-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 13px 18px; border-bottom: 1px solid var(--areia); cursor: pointer;
+}
+.pdv-produto-item:hover { background: #FBF8F1; }
+.pdv-produto-item .info b { display: block; font-size: 14px; color: var(--texto); }
+.pdv-produto-item .info span { font-size: 12px; color: var(--texto-suave); }
+.pdv-produto-item .preco { font-weight: 700; color: var(--verde-escuro); }
+.pdv-carrinho-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--areia); font-size: 13.5px; }
+.pdv-carrinho-item .qtd { display: flex; align-items: center; gap: 6px; }
+.pdv-carrinho-item .qtd button { width: 22px; height: 22px; border-radius: 5px; border: 1px solid var(--borda); background: var(--areia-clara); cursor: pointer; }
+.pdv-total { display: flex; justify-content: space-between; align-items: center; padding: 16px 0; font-size: 18px; font-weight: 700; color: var(--verde-escuro); border-top: 2px solid var(--areia); margin-top: 8px; }
+
+.vazio { text-align: center; padding: 50px 20px; color: var(--texto-suave); }
+.vazio .ic { font-size: 30px; margin-bottom: 10px; }
+
+@media (max-width: 1000px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .menu-lateral { display: none; }
+    .grade-indicadores { grid-template-columns: repeat(2,1fr); }
+    .grade-painel, .pdv-layout, .form-grade-2, .form-grade-3 { grid-template-columns: 1fr; }
+}
